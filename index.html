@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>임대 관리 프로그램</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-brand">🏘️ 임대 관리</div>
+  <div class="nav-links">
+    <a class="nav-link active" data-page="rent" onclick="switchPage('rent')">지역별 임대료</a>
+    <a class="nav-link" data-page="tenants" onclick="switchPage('tenants')">세입자 관리</a>
+  </div>
+</nav>
+
+<!-- 지역별 임대료 페이지 -->
+<div id="page-rent" class="page">
+  <div class="page-header">
+    <h2>📊 지역별 예상 임대료</h2>
+    <p class="page-desc">서울 주요 지역의 원룸/다중주택/다가구 예상 임대료 참고 자료</p>
+  </div>
+  <div class="rent-controls">
+    <select id="rentType" onchange="renderRent()" aria-label="주거 유형">
+      <option value="all">전체 유형</option>
+      <option value="원룸">원룸</option>
+      <option value="다중주택">다중주택</option>
+      <option value="다가구">다가구</option>
+    </select>
+    <select id="rentGu" onchange="renderRent()" aria-label="지역 선택">
+      <option value="all">전체 지역</option>
+    </select>
+    <select id="rentSort" onchange="renderRent()" aria-label="정렬">
+      <option value="gu">지역순</option>
+      <option value="monthly-desc">월세 높은순</option>
+      <option value="monthly-asc">월세 낮은순</option>
+      <option value="deposit-desc">보증금 높은순</option>
+    </select>
+  </div>
+  <div class="rent-summary" id="rentSummary"></div>
+  <div class="rent-grid" id="rentGrid"></div>
+</div>
+
+<!-- 세입자 관리 페이지 -->
+<div id="page-tenants" class="page" style="display:none;">
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h2>👥 세입자 현황 관리</h2>
+        <p class="page-desc">세입자 등록, 계약 현황, 납부 관리</p>
+      </div>
+      <button class="btn btn-primary" onclick="openTenantModal()">+ 세입자 등록</button>
+    </div>
+  </div>
+  <div class="tenant-stats" id="tenantStats"></div>
+  <div class="tenant-controls">
+    <input type="text" id="tenantSearch" class="search-input" placeholder="이름, 호실, 연락처 검색..." oninput="renderTenants()" aria-label="세입자 검색">
+    <select id="tenantStatus" onchange="renderTenants()" aria-label="상태 필터">
+      <option value="all">전체 상태</option>
+      <option value="active">계약중</option>
+      <option value="expiring">만료임박</option>
+      <option value="overdue">연체</option>
+      <option value="ended">계약종료</option>
+    </select>
+    <select id="tenantBuilding" onchange="renderTenants()" aria-label="건물 필터">
+      <option value="all">전체 건물</option>
+    </select>
+  </div>
+  <div class="tenant-table-wrap">
+    <table class="tenant-table" id="tenantTable">
+      <thead>
+        <tr>
+          <th>세입자</th>
+          <th>건물/호실</th>
+          <th>유형</th>
+          <th>보증금</th>
+          <th>월세</th>
+          <th>관리비</th>
+          <th>계약기간</th>
+          <th>상태</th>
+          <th>관리</th>
+        </tr>
+      </thead>
+      <tbody id="tenantBody"></tbody>
+    </table>
+  </div>
+  <div id="tenantEmpty" class="empty-state" style="display:none;">등록된 세입자가 없습니다.</div>
+</div>
+
+<!-- 세입자 등록/수정 모달 -->
+<div class="overlay" id="tenantOverlay" onclick="if(event.target===this)closeTenantModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeTenantModal()" aria-label="닫기">&times;</button>
+    <h3 id="modalTitle">세입자 등록</h3>
+    <form id="tenantForm" onsubmit="saveTenant(event)">
+      <input type="hidden" id="tf-id">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>이름 *</label>
+          <input type="text" id="tf-name" required>
+        </div>
+        <div class="form-group">
+          <label>연락처 *</label>
+          <input type="tel" id="tf-phone" required placeholder="010-0000-0000">
+        </div>
+        <div class="form-group">
+          <label>건물명 *</label>
+          <input type="text" id="tf-building" required placeholder="예: 행복빌라">
+        </div>
+        <div class="form-group">
+          <label>호실 *</label>
+          <input type="text" id="tf-room" required placeholder="예: 201호">
+        </div>
+        <div class="form-group">
+          <label>유형</label>
+          <select id="tf-type">
+            <option value="원룸">원룸</option>
+            <option value="다중주택">다중주택</option>
+            <option value="다가구">다가구</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>보증금 (만원) *</label>
+          <input type="number" id="tf-deposit" required min="0">
+        </div>
+        <div class="form-group">
+          <label>월세 (만원) *</label>
+          <input type="number" id="tf-monthly" required min="0">
+        </div>
+        <div class="form-group">
+          <label>관리비 (만원)</label>
+          <input type="number" id="tf-maintenance" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>계약 시작일 *</label>
+          <input type="date" id="tf-start" required>
+        </div>
+        <div class="form-group">
+          <label>계약 종료일 *</label>
+          <input type="date" id="tf-end" required>
+        </div>
+        <div class="form-group full">
+          <label>메모</label>
+          <textarea id="tf-memo" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeTenantModal()">취소</button>
+        <button type="submit" class="btn btn-primary" id="formSubmitBtn">등록</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

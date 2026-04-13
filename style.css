@@ -1,0 +1,97 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+
+/* Nav */
+.nav { background: #1e293b; color: #fff; display: flex; align-items: center; padding: 0 1.5rem; height: 56px; gap: 2rem; position: sticky; top: 0; z-index: 100; }
+.nav-brand { font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+.nav-links { display: flex; gap: 0.25rem; }
+.nav-link { color: #94a3b8; text-decoration: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+.nav-link:hover { color: #e2e8f0; background: #334155; }
+.nav-link.active { color: #fff; background: #3b82f6; }
+
+/* Page */
+.page { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+.page-header { margin-bottom: 1.5rem; }
+.page-header h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.page-desc { color: #64748b; font-size: 0.9rem; }
+
+/* Buttons */
+.btn { padding: 0.55rem 1.2rem; border: none; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-primary:hover { background: #2563eb; }
+.btn-secondary { background: #e2e8f0; color: #475569; }
+.btn-secondary:hover { background: #cbd5e1; }
+.btn-sm { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+.btn-danger { background: #fee2e2; color: #dc2626; }
+.btn-danger:hover { background: #fecaca; }
+.btn-success { background: #dcfce7; color: #16a34a; }
+.btn-success:hover { background: #bbf7d0; }
+
+/* Rent page */
+.rent-controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.rent-controls select { padding: 0.5rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.85rem; background: #fff; }
+.rent-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+.summary-card { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px #0001; }
+.summary-card .label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+.summary-card .value { font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem; }
+.rent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.rent-card { background: #fff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 4px #0001; border-left: 4px solid #3b82f6; }
+.rent-card .rc-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem; }
+.rent-card .rc-gu { font-weight: 700; font-size: 1rem; }
+.rent-card .rc-type { font-size: 0.7rem; background: #eff6ff; color: #3b82f6; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.rent-card .rc-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
+.rent-card .rc-row:last-child { border: none; }
+.rent-card .rc-label { color: #64748b; }
+.rent-card .rc-value { font-weight: 600; }
+.rent-card .rc-value.highlight { color: #e11d48; }
+
+/* Tenant page */
+.tenant-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.stat-card { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px #0001; text-align: center; }
+.stat-card .s-num { font-size: 1.5rem; font-weight: 700; }
+.stat-card .s-label { font-size: 0.75rem; color: #64748b; margin-top: 0.2rem; }
+.stat-card.warn .s-num { color: #f59e0b; }
+.stat-card.danger .s-num { color: #dc2626; }
+.stat-card.ok .s-num { color: #22c55e; }
+
+.tenant-controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.search-input { padding: 0.5rem 0.8rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.85rem; flex: 1; min-width: 200px; }
+.search-input:focus { outline: none; border-color: #3b82f6; }
+.tenant-controls select { padding: 0.5rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.85rem; background: #fff; }
+
+.tenant-table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px #0001; }
+.tenant-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.tenant-table th { text-align: left; padding: 0.7rem 0.75rem; background: #f8fafc; color: #64748b; font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+.tenant-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #f1f5f9; }
+.tenant-table tr:hover td { background: #f8fafc; }
+.t-name { font-weight: 600; }
+.t-phone { color: #64748b; font-size: 0.8rem; }
+
+/* Status badges */
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
+.badge-active { background: #dcfce7; color: #16a34a; }
+.badge-expiring { background: #fef3c7; color: #d97706; }
+.badge-overdue { background: #fee2e2; color: #dc2626; }
+.badge-ended { background: #e2e8f0; color: #64748b; }
+
+.empty-state { text-align: center; padding: 3rem; color: #94a3b8; }
+
+/* Modal */
+.overlay { display: none; position: fixed; inset: 0; background: #0006; z-index: 200; justify-content: center; align-items: start; padding: 3rem 1rem; overflow-y: auto; }
+.overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 16px; max-width: 600px; width: 100%; padding: 1.75rem; position: relative; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer; }
+.modal-close:hover { color: #1e293b; }
+.modal h3 { font-size: 1.15rem; margin-bottom: 1.25rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 0.8rem; color: #64748b; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea { padding: 0.5rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.85rem; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #3b82f6; }
+.form-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .rent-grid { grid-template-columns: 1fr; }
+}
